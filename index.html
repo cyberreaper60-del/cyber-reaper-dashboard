@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Reaper // Neural Archive</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23090d16'/%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%2300f3ff'/%3E%3Cpath d='M9 21l7-12 7 12-7-3z' fill='%2300f3ff'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #05070b;
+      --panel: #090d16;
+      --panel-2: #0d1320;
+      --cyan: #00f3ff;
+      --cyan-muted: #0aa8b2;
+      --text: #dce7ed;
+      --muted: #7f929e;
+      --line: rgba(0, 243, 255, 0.18);
+      --danger: #ff4d7d;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 82% 12%, rgba(0, 243, 255, 0.07), transparent 22rem),
+        linear-gradient(rgba(0, 243, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 243, 255, 0.025) 1px, transparent 1px),
+        var(--bg);
+      background-size: auto, 44px 44px, 44px 44px, auto;
+      color: var(--text);
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, 0.12) 50%);
+      background-size: 100% 4px;
+      opacity: 0.28;
+      z-index: 20;
+    }
+
+    .shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 238px minmax(0, 1fr);
+    }
+
+    aside {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 28px 22px 20px;
+      border-right: 1px solid var(--line);
+      background: rgba(5, 7, 11, 0.92);
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 46px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--cyan);
+      border-radius: 50%;
+      color: var(--cyan);
+      box-shadow: inset 0 0 18px rgba(0, 243, 255, 0.12), 0 0 16px rgba(0, 243, 255, 0.08);
+      font-size: 18px;
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+    }
+
+    .brand small {
+      color: var(--cyan-muted);
+      font-size: 9px;
+      letter-spacing: 0.2em;
+    }
+
+    nav { display: grid; gap: 7px; }
+
+    nav button {
+      border: 0;
+      border-left: 2px solid transparent;
+      border-radius: 3px;
+      background: transparent;
+      color: var(--muted);
+      padding: 12px 12px;
+      text-align: left;
+      font: inherit;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+    }
+
+    nav button.active {
+      color: var(--cyan);
+      border-left-color: var(--cyan);
+      background: linear-gradient(90deg, rgba(0, 243, 255, 0.09), transparent);
+    }
+
+    .operator {
+      margin-top: auto;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .operator-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #67f2a5;
+      box-shadow: 0 0 10px #67f2a5;
+    }
+
+    .operator b {
+      display: block;
+      font-size: 10px;
+    }
+
+    .operator small {
+      color: var(--muted);
+      font-size: 9px;
+    }
+
+    main {
+      min-width: 0;
+      padding: 28px 34px 40px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 50px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      color: var(--cyan);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(21px, 2.4vw, 32px);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #67f2a5;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+    }
+
+    .pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #67f2a5;
+      box-shadow: 0 0 12px #67f2a5;
+      animation: pulse 1.8s ease-out infinite;
+    }
+
+    @keyframes pulse {
+      50% { box-shadow: 0 0 2px #67f2a5, 0 0 18px #67f2a5; }
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .stat, .panel {
+      border: 1px solid var(--line);
+      background: linear-gradient(145deg, rgba(13, 19, 32, 0.9), rgba(6, 9, 15, 0.96));
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .stat {
+      min-height: 86px;
+      padding: 14px 16px;
+      position: relative;
+    }
+
+    .stat::after {
+      content: "";
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      width: 18px;
+      height: 18px;
+      border-top: 1px solid var(--cyan-muted);
+      border-right: 1px solid var(--cyan-muted);
+      opacity: 0.45;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .stat-value {
+      margin-top: 9px;
+      font-size: 21px;
+      color: var(--cyan);
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.72fr);
+      gap: 12px;
+    }
+
+    .panel { border-radius: 8px; overflow: hidden; }
+
+    .panel-head {
+      height: 44px;
+      padding: 0 15px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--cyan);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+    }
+
+    .panel-head small { color: var(--muted); }
+
+    .asset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      padding: 10px;
+    }
+
+    figure {
+      position: relative;
+      margin: 0;
+      overflow: hidden;
+      min-height: 230px;
+      border: 1px solid rgba(0, 243, 255, 0.12);
+      border-radius: 6px;
+      background: #03050a;
+    }
+
+    figure::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 52%, rgba(3, 5, 10, 0.92));
+      pointer-events: none;
+    }
+
+    figure img {
+      width: 100%;
+      height: 100%;
+      min-height: 230px;
+      display: block;
+      object-fit: cover;
+      filter: saturate(0.72) contrast(1.12) brightness(0.76);
+      transition: 0.35s ease;
+    }
+
+    figure:hover img {
+      filter: saturate(1) contrast(1.08) brightness(0.9);
+      transform: scale(1.025);
+    }
+
+    figcaption {
+      position: absolute;
+      z-index: 2;
+      left: 12px;
+      right: 12px;
+      bottom: 10px;
+    }
+
+    figcaption b {
+      display: block;
+      color: var(--text);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      margin-bottom: 5px;
+    }
+
+    figcaption span {
+      color: var(--cyan-muted);
+      font-size: 8px;
+      letter-spacing: 0.12em;
+    }
+
+    .log-list { padding: 8px 14px 14px; }
+
+    .log-row {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(0, 243, 255, 0.08);
+      font-size: 9px;
+      line-height: 1.55;
+    }
+
+    .log-row:last-child { border-bottom: 0; }
+    .log-row time { color: var(--cyan-muted); }
+    .log-row p { margin: 0; color: #a1afb7; }
+    .log-row p strong { color: var(--text); font-weight: 500; }
+
+    .signal {
+      height: 74px;
+      margin: 14px;
+      border: 1px solid rgba(0, 243, 255, 0.1);
+      background:
+        linear-gradient(90deg, transparent 49.5%, rgba(0, 243, 255, 0.09) 50%, transparent 50.5%) 0 0 / 22px 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .signal svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    @media (max-width: 980px) {
+      .shell { grid-template-columns: 74px minmax(0, 1fr); }
+      aside { padding-inline: 15px; align-items: center; }
+      .brand { margin-bottom: 36px; }
+      .brand-copy, nav button span, .operator-info { display: none; }
+      nav button { width: 44px; text-align: center; padding-inline: 0; }
+      .operator { justify-content: center; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 700px) {
+      .shell { display: block; }
+      aside {
+        position: relative;
+        width: 100%;
+        height: 64px;
+        padding: 10px 16px;
+        flex-direction: row;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .brand { margin: 0 auto 0 0; }
+      .brand-mark { width: 38px; height: 38px; }
+      nav { display: flex; }
+      nav button { width: 38px; }
+      .operator { display: none; }
+      main { padding: 20px 16px 30px; }
+      header { align-items: flex-end; }
+      .status { display: none; }
+      .content-grid { grid-template-columns: 1fr; }
+      .asset-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 430px) {
+      .stats { grid-template-columns: 1fr 1fr; }
+      .stat { min-height: 78px; }
+      .brand-copy { display: block; }
+      nav button:nth-child(n+4) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside>
+      <div class="brand">
+        <div class="brand-mark">☠</div>
+        <div class="brand-copy">
+          <strong>CYBER REAPER</strong>
+          <small>UNIT CONTROL</small>
+        </div>
+      </div>
+      <nav aria-label="Primary navigation">
+        <button class="active">01 <span>OVERVIEW</span></button>
+        <button>02 <span>NEURAL ASSETS</span></button>
+        <button>03 <span>DAEMON LOG</span></button>
+        <button>04 <span>SYSTEM CORE</span></button>
+      </nav>
+      <div class="operator">
+        <div class="operator-dot"></div>
+        <div class="operator-info">
+          <b>OPERATOR_01</b>
+          <small>SECURE LINK</small>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <header>
+        <div>
+          <div class="eyebrow">GNU // UNIT-01</div>
+          <h1>Neural Archive</h1>
+        </div>
+        <div class="status"><span class="pulse"></span> SYSTEMS NOMINAL</div>
+      </header>
+
+      <section class="stats" aria-label="System status">
+        <div class="stat">
+          <div class="stat-label">Active Daemons</div>
+          <div class="stat-value">024</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Archive Nodes</div>
+          <div class="stat-value">317</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Threat Level</div>
+          <div class="stat-value">LOW</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Neural Sync</div>
+          <div class="stat-value">98.4%</div>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel">
+          <div class="panel-head">
+            <span>VISUAL ASSET ARCHIVE</span>
+            <small>2 RECORDS</small>
+          </div>
+          <div class="asset-grid">
+            <figure>
+              <img src="asset-31749.svg" alt="Cybernetic reaper archive asset 31749" />
+              <figcaption>
+                <b>ASSET // 31749.JPG</b>
+                <span>NEURAL DAEMON ARCHIVE</span>
+              </figcaption>
+            </figure>
+            <figure>
+              <img src="asset-31748.svg" alt="Cybernetic reaper archive asset 31748" />
+              <figcaption>
+                <b>ASSET // 31748.JPG</b>
+                <span>NEURAL DAEMON ARCHIVE</span>
+              </figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <aside class="panel" style="position:relative;height:auto;top:auto;min-height:0;border-right:1px solid var(--line);padding:0;display:block;">
+          <div class="panel-head">
+            <span>DAEMON ACTIVITY</span>
+            <small>LIVE</small>
+          </div>
+          <div class="signal" aria-label="Signal waveform">
+            <svg viewBox="0 0 300 74" preserveAspectRatio="none" aria-hidden="true">
+              <polyline points="0,39 18,39 25,34 32,46 40,38 53,38 61,18 68,57 75,38 94,38 101,31 108,44 116,38 134,38 142,22 149,53 156,38 176,38 184,34 192,42 202,38 220,38 228,27 236,49 244,38 300,38"
+                fill="none" stroke="#00f3ff" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="log-list">
+            <div class="log-row"><time>07:36</time><p><strong>Archive sync</strong><br/>31749.PNG verified</p></div>
+            <div class="log-row"><time>07:34</time><p><strong>Neural link</strong><br/>Operator handshake accepted</p></div>
+            <div class="log-row"><time>07:31</time><p><strong>System sweep</strong><br/>No anomalies detected</p></div>
+            <div class="log-row"><time>07:28</time><p><strong>Daemon spawned</strong><br/>Unit 07-ALPHA online</p></div>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.querySelectorAll("nav button").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll("nav button").forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 720">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#120817"/><stop offset=".55" stop-color="#09101a"/><stop offset="1" stop-color="#020408"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#ff4d7d" stop-opacity=".24"/><stop offset=".7" stop-color="#00f3ff" stop-opacity=".08"/><stop offset="1" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="800" height="720" fill="url(#bg)"/>
+  <circle cx="400" cy="330" r="280" fill="url(#glow)"/>
+  <g fill="none" stroke="#00f3ff" stroke-opacity=".12">
+    <circle cx="400" cy="330" r="190"/><circle cx="400" cy="330" r="250"/>
+    <path d="M400 80v500M150 330h500"/>
+  </g>
+  <path d="M198 690c14-164 70-270 190-304 71-20 153 3 204 67 39 48 58 128 62 237H198z" fill="#080d14" stroke="#3b1c38" stroke-width="5"/>
+  <path d="M286 471c-2-129 48-262 147-303 96 42 154 174 149 303-84-38-212-38-296 0z" fill="#05070b" stroke="#ff4d7d" stroke-opacity=".55" stroke-width="5"/>
+  <path d="M347 281c43-24 100-25 145 3l20 82-92 51-93-51z" fill="#111720" stroke="#2d6870" stroke-width="4"/>
+  <path d="M326 330l101 26 101-26-23 91-78 43-78-43z" fill="#020405" stroke="#00aeb8" stroke-width="4"/>
+  <path d="M350 353l60 18-17 38-43-18zm152 0l-60 18 17 38 43-18z" fill="#00f3ff" opacity=".72"/>
+  <circle cx="370" cy="381" r="5" fill="#efffff"/><circle cx="482" cy="381" r="5" fill="#efffff"/>
+  <path d="M427 409l-14 45 38 0z" fill="#080e13" stroke="#00f3ff" stroke-opacity=".5"/>
+  <path d="M315 492l112 70 114-70" fill="none" stroke="#ff4d7d" stroke-opacity=".48" stroke-width="5"/>
+  <path d="M252 650l173-194 46 89-135 145H252zM594 650l-169-194-46 89 135 145h80z" fill="#06080d" stroke="#4b1d3b" stroke-width="4"/>
+  <path d="M427 497l-54 193h108z" fill="#10151d" opacity=".92"/>
+  <circle cx="427" cy="568" r="7" fill="#ff4d7d"/>
+  <path d="M162 132l74 74M638 132l-74 74" stroke="#00f3ff" stroke-opacity=".28" stroke-width="3"/>
+  <path d="M112 640c104-54 193-68 275-44M688 640c-104-54-193-68-275-44" fill="none" stroke="#ff4d7d" stroke-opacity=".18" stroke-width="2"/>
+</svg>
